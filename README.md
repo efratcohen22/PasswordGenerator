@@ -22,14 +22,21 @@ A Windows desktop app, with a Hebrew interface, that generates random passwords.
 
 ## Run
 
-Requires Windows and the .NET 7 SDK.
+Requires Windows and the .NET 10 SDK.
 
 ```bash
-dotnet run
+dotnet run --project PasswordGeneratorNew.csproj
 ```
+
+## Tests
+
+```bash
+dotnet test tests/PasswordGenerator.Tests.csproj
+```
+
+The tests cover length limits, required character types, look-alike filtering, and the strength rating. GitHub Actions runs them on every pull request.
 
 ## Limitations
 
-- .NET 7 is out of support. The next step is to move to a current LTS release.
 - The strength rating is a simple heuristic, not an entropy estimate.
-- There are no automated tests.
+- The Windows Forms interface is not covered by the tests.
