@@ -11,16 +11,6 @@ public class PasswordService
     private const string SYMBOL_CHARS = "!@#$%^&*()_+-=[]{}|;:,.<>?";
     private const string SIMILAR_CHARS = "0Oo1lI";
 
-    private readonly Random random;
-
-    public PasswordService()
-    {
-        using var rng = RandomNumberGenerator.Create();
-        byte[] bytes = new byte[4];
-        rng.GetBytes(bytes);
-        random = new Random(BitConverter.ToInt32(bytes, 0));
-    }
-
     public string GeneratePassword(PasswordOptions options)
     {
         ValidateOptions(options);
@@ -82,35 +72,35 @@ public class PasswordService
         {
             var chars = GetFilteredChars(UPPERCASE_CHARS, options.AvoidSimilarCharacters);
             if (!string.IsNullOrEmpty(chars))
-                requiredChars.Add(chars[random.Next(chars.Length)]);
+                requiredChars.Add(chars[RandomNumberGenerator.GetInt32(chars.Length)]);
         }
 
         if (options.IncludeLowercase)
         {
             var chars = GetFilteredChars(LOWERCASE_CHARS, options.AvoidSimilarCharacters);
             if (!string.IsNullOrEmpty(chars))
-                requiredChars.Add(chars[random.Next(chars.Length)]);
+                requiredChars.Add(chars[RandomNumberGenerator.GetInt32(chars.Length)]);
         }
 
         if (options.IncludeNumbers)
         {
             var chars = GetFilteredChars(NUMBER_CHARS, options.AvoidSimilarCharacters);
             if (!string.IsNullOrEmpty(chars))
-                requiredChars.Add(chars[random.Next(chars.Length)]);
+                requiredChars.Add(chars[RandomNumberGenerator.GetInt32(chars.Length)]);
         }
 
         if (options.IncludeSymbols)
         {
             var chars = GetFilteredChars(SYMBOL_CHARS, options.AvoidSimilarCharacters);
             if (!string.IsNullOrEmpty(chars))
-                requiredChars.Add(chars[random.Next(chars.Length)]);
+                requiredChars.Add(chars[RandomNumberGenerator.GetInt32(chars.Length)]);
         }
 
         foreach (char c in requiredChars)
             password.Append(c);
 
         while (password.Length < options.Length)
-            password.Append(charset[random.Next(charset.Length)]);
+            password.Append(charset[RandomNumberGenerator.GetInt32(charset.Length)]);
 
         return ShufflePassword(password.ToString());
     }
@@ -125,7 +115,7 @@ public class PasswordService
         var array = password.ToCharArray();
         for (int i = array.Length - 1; i > 0; i--)
         {
-            int j = random.Next(i + 1);
+            int j = RandomNumberGenerator.GetInt32(i + 1);
             (array[i], array[j]) = (array[j], array[i]);
         }
         return new string(array);
