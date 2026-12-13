@@ -180,11 +180,11 @@ public partial class Form1 : Form
             var resultTextBox = this.Controls.Find("resultTextBox", true).FirstOrDefault() as TextBox;
             if (resultTextBox != null) resultTextBox.Text = password;
             var strength = passwordService.CalculatePasswordStrength(password);
-            this.Text = "מחולל סיסמאות - חוזק: {GetStrengthText(strength)}";
+            this.Text = $"מחולל סיסמאות - חוזק: {GetStrengthText(strength)}";
         }
         catch (Exception ex)
         {
-            MessageBox.Show("שגיאה: {ex.Message}", "שגיאה", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"שגיאה: {ex.Message}", "שגיאה", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -199,7 +199,7 @@ public partial class Form1 : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show("שגיאה: {ex.Message}", "שגיאה", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"שגיאה: {ex.Message}", "שגיאה", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
